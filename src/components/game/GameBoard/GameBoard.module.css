@@ -1,0 +1,29 @@
+.container {
+  display: grid;
+  gap: 2px;
+  padding: 20px;
+  background-color: #ecf0f1;
+  border-radius: 8px;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.1);
+  user-select: none;
+  max-width: fit-content;
+  margin: 0 auto;
+}
+
+.corner {
+  background-color: transparent;
+}
+
+.colHint {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 40px;
+}
+
+.rowHint {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 60px;
+}

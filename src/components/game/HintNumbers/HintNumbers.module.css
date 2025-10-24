@@ -1,0 +1,31 @@
+.hints {
+  display: flex;
+  gap: 4px;
+  font-family: "Courier New", monospace;
+  font-weight: bold;
+  font-size: 14px;
+  color: #2c3e50;
+}
+
+.horizontal {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 8px;
+}
+
+.vertical {
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 8px;
+}
+
+.hint {
+  user-select: none;
+}
+
+.complete {
+  color: #95a5a6;
+  text-decoration: line-through;
+}

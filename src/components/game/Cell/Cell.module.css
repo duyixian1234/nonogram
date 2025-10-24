@@ -1,0 +1,70 @@
+.cell {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  aspect-ratio: 1 / 1;
+  border: 1px solid var(--color-grid-line, #bdc3c7);
+  background-color: var(--color-cell-empty, #ecf0f1);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  user-select: none;
+}
+
+.cell:hover {
+  background-color: var(--color-cell-hover, #d5dbdb);
+}
+
+.cell.filled {
+  background-color: var(--color-cell-filled, #34495e);
+  animation: cellFill 0.2s ease;
+}
+
+.cell.marked {
+  background-color: var(--color-cell-empty, #ecf0f1);
+}
+
+.cell.marked::before,
+.cell.marked::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 60%;
+  height: 2px;
+  background-color: var(--color-mark, #e74c3c);
+}
+
+.cell.marked::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+  animation: markAppear 0.2s ease;
+}
+
+.cell.marked::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+  animation: markAppear 0.2s ease;
+}
+
+.cell:active {
+  transform: scale(0.95);
+}
+
+@keyframes cellFill {
+  0% {
+    transform: scale(0.9);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes markAppear {
+  0% {
+    transform: translate(-50%, -50%) rotate(45deg) scale(0);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(45deg) scale(1);
+  }
+}
