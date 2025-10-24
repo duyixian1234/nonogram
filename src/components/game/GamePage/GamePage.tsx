@@ -10,9 +10,14 @@ import styles from "./GamePage.module.css";
 interface GamePageProps {
   initialLevel?: Level;
   onBack?: () => void;
+  onLevelChange?: (level: Level) => void;
 }
 
-export function GamePage({ initialLevel, onBack }: GamePageProps) {
+export function GamePage({
+  initialLevel,
+  onBack,
+  onLevelChange,
+}: GamePageProps) {
   const [currentLevelIndex, setCurrentLevelIndex] = useState(() => {
     if (initialLevel) {
       return levels.findIndex((l) => l.id === initialLevel.id);
@@ -65,6 +70,7 @@ export function GamePage({ initialLevel, onBack }: GamePageProps) {
       const nextIndex = currentLevelIndex + 1;
       setCurrentLevelIndex(nextIndex);
       loadLevel(levels[nextIndex]);
+      onLevelChange?.(levels[nextIndex]);
     }
   };
 
@@ -73,6 +79,7 @@ export function GamePage({ initialLevel, onBack }: GamePageProps) {
       const prevIndex = currentLevelIndex - 1;
       setCurrentLevelIndex(prevIndex);
       loadLevel(levels[prevIndex]);
+      onLevelChange?.(levels[prevIndex]);
     }
   };
 

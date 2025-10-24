@@ -101,6 +101,10 @@ function AppContent() {
     setCurrentPage("menu");
   };
 
+  const handleLevelChange = (level: Level) => {
+    setSelectedLevel(level);
+  };
+
   const hasSavedGame = gameData.statistics.lastPlayedLevel !== null;
 
   return (
@@ -138,7 +142,11 @@ function AppContent() {
       )}
 
       {currentPage === "game" && selectedLevel && (
-        <GamePage initialLevel={selectedLevel} onBack={handleBackToMenu} />
+        <GamePage
+          initialLevel={selectedLevel}
+          onBack={handleBackToMenu}
+          onLevelChange={handleLevelChange}
+        />
       )}
     </>
   );
