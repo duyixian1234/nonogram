@@ -1,9 +1,11 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import type { Level } from "./types";
 import { levels } from "./data/levels";
 import { MainMenu, LevelSelector, Settings } from "./components/menu";
 import { GamePage } from "./components/game/GamePage";
 import { GameDataProvider, useGameData } from "./contexts/GameDataContext";
+import { SettingsProvider } from "./contexts/SettingsContext";
+import { useSettings } from "./contexts/SettingsContext";
 import "./App.css";
 
 type Page = "menu" | "levelSelect" | "settings" | "game";
@@ -13,6 +15,12 @@ function AppContent() {
   const [selectedLevel, setSelectedLevel] = useState<Level | null>(null);
   const { gameData, updateSettings, exportData, importData, clearAllData } =
     useGameData();
+  const { settings } = useSettings();
+
+  // Apply theme to document
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", settings.theme);
+  }, [settings.theme]);
 
   const handleStartGame = () => {
     // 开始新游戏：选择第一个未完成的关卡
@@ -155,7 +163,9 @@ function AppContent() {
 function App() {
   return (
     <GameDataProvider>
-      <AppContent />
+      <SettingsProvider>
+        <AppContent />
+      </SettingsProvider>
     </GameDataProvider>
   );
 }

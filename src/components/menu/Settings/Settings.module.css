@@ -11,11 +11,12 @@
   width: 100%;
   max-width: 700px;
   padding: 2rem;
-  background: rgba(255, 255, 255, 0.95);
+  background: var(--bg-primary);
   border-radius: 16px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 8px 32px var(--shadow-color);
   max-height: 85vh;
   overflow-y: auto;
+  border: 1px solid var(--border-color);
 }
 
 /* 头部 */
@@ -28,7 +29,7 @@
 .title {
   font-family: "Press Start 2P", monospace, system-ui, -apple-system, sans-serif;
   font-size: 1.5rem;
-  color: #2d3748;
+  color: var(--text-primary);
   margin: 0;
 }
 
@@ -48,10 +49,10 @@
 .sectionTitle {
   font-size: 1rem;
   font-weight: 600;
-  color: #4a5568;
+  color: var(--text-primary);
   margin: 0;
   padding-bottom: 0.5rem;
-  border-bottom: 2px solid #e2e8f0;
+  border-bottom: 2px solid var(--border-color);
 }
 
 /* 设置项 */
@@ -60,9 +61,10 @@
   align-items: center;
   justify-content: space-between;
   padding: 1rem;
-  background: #f7fafc;
+  background: var(--bg-secondary);
   border-radius: 8px;
   gap: 1rem;
+  border: 1px solid var(--border-light);
 }
 
 .settingLabel {
@@ -74,12 +76,12 @@
 
 .settingLabel > span:first-child {
   font-weight: 600;
-  color: #2d3748;
+  color: var(--text-primary);
 }
 
 .settingDesc {
   font-size: 0.875rem;
-  color: #718096;
+  color: var(--text-secondary);
 }
 
 /* 开关按钮 */
@@ -104,7 +106,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: #cbd5e0;
+  background-color: var(--border-color);
   transition: 0.3s;
   border-radius: 28px;
 }
@@ -116,13 +118,13 @@
   width: 20px;
   left: 4px;
   bottom: 4px;
-  background-color: white;
+  background-color: var(--bg-primary);
   transition: 0.3s;
   border-radius: 50%;
 }
 
 .switch input:checked + .slider {
-  background-color: #667eea;
+  background-color: var(--accent-color);
 }
 
 .switch input:checked + .slider:before {
@@ -138,10 +140,10 @@
 
 .segmentButton {
   padding: 0.5rem 1rem;
-  border: 2px solid #e2e8f0;
+  border: 2px solid var(--border-color);
   border-radius: 6px;
-  background: #fff;
-  color: #4a5568;
+  background: var(--bg-primary);
+  color: var(--text-primary);
   cursor: pointer;
   transition: all 0.2s;
   font-weight: 600;
@@ -149,20 +151,20 @@
 }
 
 .segmentButton:hover {
-  border-color: #667eea;
+  border-color: var(--accent-color);
 }
 
 .segmentButton.active {
-  background: #667eea;
-  border-color: #667eea;
-  color: #fff;
+  background: var(--accent-color);
+  border-color: var(--accent-color);
+  color: var(--bg-primary);
 }
 
 /* 范围滑块 */
 input[type="range"] {
   width: 150px;
   height: 6px;
-  background: #e2e8f0;
+  background: var(--border-color);
   border-radius: 3px;
   outline: none;
   -webkit-appearance: none;
@@ -173,7 +175,7 @@ input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none;
   width: 18px;
   height: 18px;
-  background: #667eea;
+  background: var(--accent-color);
   cursor: pointer;
   border-radius: 50%;
 }
@@ -181,7 +183,7 @@ input[type="range"]::-webkit-slider-thumb {
 input[type="range"]::-moz-range-thumb {
   width: 18px;
   height: 18px;
-  background: #667eea;
+  background: var(--accent-color);
   cursor: pointer;
   border-radius: 50%;
   border: none;
@@ -197,11 +199,11 @@ input[type="range"]::-moz-range-thumb {
 /* 页脚 */
 .footer {
   text-align: center;
-  color: #a0aec0;
+  color: var(--text-secondary);
   font-size: 0.75rem;
   margin-top: 1rem;
   padding-top: 1rem;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid var(--border-color);
 }
 
 .footer p {
@@ -224,7 +226,7 @@ input[type="range"]::-moz-range-thumb {
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
+  background: var(--modal-bg);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -233,23 +235,24 @@ input[type="range"]::-moz-range-thumb {
 }
 
 .modalContent {
-  background: #fff;
+  background: var(--modal-content-bg);
   padding: 2rem;
   border-radius: 12px;
   max-width: 400px;
   width: 100%;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 8px 32px var(--shadow-color);
+  border: 1px solid var(--border-color);
 }
 
 .modalContent h2 {
   margin: 0 0 1rem;
-  color: #2d3748;
+  color: var(--text-primary);
   font-size: 1.25rem;
 }
 
 .modalContent p {
   margin: 0 0 1.5rem;
-  color: #4a5568;
+  color: var(--text-secondary);
   line-height: 1.5;
 }
 
@@ -293,15 +296,15 @@ input[type="range"]::-moz-range-thumb {
 }
 
 .content::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: var(--bg-secondary);
   border-radius: 4px;
 }
 
 .content::-webkit-scrollbar-thumb {
-  background: #cbd5e0;
+  background: var(--border-color);
   border-radius: 4px;
 }
 
 .content::-webkit-scrollbar-thumb:hover {
-  background: #a0aec0;
+  background: var(--text-secondary);
 }

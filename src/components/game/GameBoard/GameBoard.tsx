@@ -16,6 +16,7 @@ interface GameBoardProps {
   onCellClick: (row: number, col: number) => void;
   onCellRightClick?: (row: number, col: number) => void;
   showCompletedHints?: boolean;
+  isCompleted?: boolean;
 }
 
 export function GameBoard({
@@ -23,6 +24,7 @@ export function GameBoard({
   grid,
   onCellClick,
   showCompletedHints = true,
+  isCompleted = false,
 }: GameBoardProps) {
   // 交互状态机：idle -> pressing -> (dragging | clicked)
   type InteractionState = "idle" | "pressing" | "dragging" | "clicked";
@@ -173,7 +175,10 @@ export function GameBoard({
   }, []);
 
   return (
-    <div className={styles.container} onContextMenu={(e) => e.preventDefault()}>
+    <div
+      className={`${styles.container} ${isCompleted ? styles.completed : ""}`}
+      onContextMenu={(e) => e.preventDefault()}
+    >
       {/* 左上角空白区域 */}
       <div
         className={styles.corner}

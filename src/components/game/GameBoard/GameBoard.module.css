@@ -2,12 +2,41 @@
   display: grid;
   gap: 2px;
   padding: 20px;
-  background-color: #ecf0f1;
+  background-color: var(--bg-tertiary);
   border-radius: 8px;
-  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.1);
+  box-shadow: 4px 4px 0 var(--shadow-color);
   user-select: none;
   max-width: fit-content;
   margin: 0 auto;
+  transition: all 0.5s ease;
+}
+
+.container.completed {
+  animation: gameComplete 1s ease;
+  box-shadow: 0 0 30px rgba(46, 204, 113, 0.4);
+}
+
+@keyframes gameComplete {
+  0% {
+    transform: scale(1);
+    box-shadow: 4px 4px 0 var(--shadow-color);
+  }
+  25% {
+    transform: scale(1.02);
+    box-shadow: 0 0 20px var(--success-color);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px var(--success-color);
+  }
+  75% {
+    transform: scale(1.02);
+    box-shadow: 0 0 20px var(--success-color);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 30px var(--success-color);
+  }
 }
 
 .corner {

@@ -1,5 +1,8 @@
 import type { Level } from "@/types";
 import { easyLevels } from "./easy";
+import { mediumLevels } from "./medium";
+import { hardLevels } from "./hard";
+import { expertLevels } from "./expert";
 
 /**
  * 所有关卡数据
@@ -7,7 +10,9 @@ import { easyLevels } from "./easy";
  */
 export const allLevels: Level[] = [
   ...easyLevels,
-  // TODO: 添加 medium, hard, expert 关卡
+  ...mediumLevels,
+  ...hardLevels,
+  ...expertLevels,
 ];
 
 // 导出别名以便使用

@@ -2,7 +2,13 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { LevelSelector } from "@/components/menu/LevelSelector";
+import { GameDataProvider } from "@/contexts";
 import type { Level, LevelProgress } from "@/types";
+
+// Test wrapper with GameDataProvider
+const TestWrapper = ({ children }: { children: React.ReactNode }) => (
+  <GameDataProvider>{children}</GameDataProvider>
+);
 
 describe("LevelSelector", () => {
   const mockLevels: Level[] = [
@@ -63,11 +69,13 @@ describe("LevelSelector", () => {
 
   it("应该渲染关卡选择器", () => {
     render(
-      <LevelSelector
-        levels={mockLevels}
-        levelProgress={mockLevelProgress}
-        {...mockCallbacks}
-      />
+      <TestWrapper>
+        <LevelSelector
+          levels={mockLevels}
+          levelProgress={mockLevelProgress}
+          {...mockCallbacks}
+        />
+      </TestWrapper>
     );
 
     expect(screen.getByText("选择关卡")).toBeInTheDocument();
@@ -75,11 +83,13 @@ describe("LevelSelector", () => {
 
   it("应该显示难度选项卡", () => {
     render(
-      <LevelSelector
-        levels={mockLevels}
-        levelProgress={mockLevelProgress}
-        {...mockCallbacks}
-      />
+      <TestWrapper>
+        <LevelSelector
+          levels={mockLevels}
+          levelProgress={mockLevelProgress}
+          {...mockCallbacks}
+        />
+      </TestWrapper>
     );
 
     expect(screen.getByText("简单")).toBeInTheDocument();
@@ -90,11 +100,13 @@ describe("LevelSelector", () => {
 
   it("应该显示难度统计", () => {
     render(
-      <LevelSelector
-        levels={mockLevels}
-        levelProgress={mockLevelProgress}
-        {...mockCallbacks}
-      />
+      <TestWrapper>
+        <LevelSelector
+          levels={mockLevels}
+          levelProgress={mockLevelProgress}
+          {...mockCallbacks}
+        />
+      </TestWrapper>
     );
 
     // 简单难度：2个关卡，1个完成
@@ -105,11 +117,13 @@ describe("LevelSelector", () => {
 
   it("应该显示关卡卡片", () => {
     render(
-      <LevelSelector
-        levels={mockLevels}
-        levelProgress={mockLevelProgress}
-        {...mockCallbacks}
-      />
+      <TestWrapper>
+        <LevelSelector
+          levels={mockLevels}
+          levelProgress={mockLevelProgress}
+          {...mockCallbacks}
+        />
+      </TestWrapper>
     );
 
     expect(screen.getByText("#1")).toBeInTheDocument();
@@ -119,23 +133,27 @@ describe("LevelSelector", () => {
 
   it("应该显示已完成关卡的最佳时间", () => {
     render(
-      <LevelSelector
-        levels={mockLevels}
-        levelProgress={mockLevelProgress}
-        {...mockCallbacks}
-      />
+      <TestWrapper>
+        <LevelSelector
+          levels={mockLevels}
+          levelProgress={mockLevelProgress}
+          {...mockCallbacks}
+        />
+      </TestWrapper>
     );
 
     expect(screen.getByText("⏱ 2:05")).toBeInTheDocument();
   });
 
   it("应该标记已完成的关卡", () => {
-    const { container } = render(
-      <LevelSelector
-        levels={mockLevels}
-        levelProgress={mockLevelProgress}
-        {...mockCallbacks}
-      />
+    render(
+      <TestWrapper>
+        <LevelSelector
+          levels={mockLevels}
+          levelProgress={mockLevelProgress}
+          {...mockCallbacks}
+        />
+      </TestWrapper>
     );
 
     const level1Card = screen.getByText("#1").closest("button");
@@ -154,11 +172,13 @@ describe("LevelSelector", () => {
     }));
 
     render(
-      <LevelSelector
-        levels={manyLevels}
-        levelProgress={{}}
-        {...mockCallbacks}
-      />
+      <TestWrapper>
+        <LevelSelector
+          levels={manyLevels}
+          levelProgress={{}}
+          {...mockCallbacks}
+        />
+      </TestWrapper>
     );
 
     // 第一关应该解锁
@@ -175,11 +195,13 @@ describe("LevelSelector", () => {
   it("应该调用选择关卡回调", async () => {
     const user = userEvent.setup();
     render(
-      <LevelSelector
-        levels={mockLevels}
-        levelProgress={mockLevelProgress}
-        {...mockCallbacks}
-      />
+      <TestWrapper>
+        <LevelSelector
+          levels={mockLevels}
+          levelProgress={mockLevelProgress}
+          {...mockCallbacks}
+        />
+      </TestWrapper>
     );
 
     const level1Card = screen.getByText("#1").closest("button");
@@ -192,11 +214,13 @@ describe("LevelSelector", () => {
   it("应该调用返回回调", async () => {
     const user = userEvent.setup();
     render(
-      <LevelSelector
-        levels={mockLevels}
-        levelProgress={mockLevelProgress}
-        {...mockCallbacks}
-      />
+      <TestWrapper>
+        <LevelSelector
+          levels={mockLevels}
+          levelProgress={mockLevelProgress}
+          {...mockCallbacks}
+        />
+      </TestWrapper>
     );
 
     await user.click(screen.getByText("← 返回"));
@@ -206,11 +230,13 @@ describe("LevelSelector", () => {
   it("应该能够切换难度", async () => {
     const user = userEvent.setup();
     render(
-      <LevelSelector
-        levels={mockLevels}
-        levelProgress={mockLevelProgress}
-        {...mockCallbacks}
-      />
+      <TestWrapper>
+        <LevelSelector
+          levels={mockLevels}
+          levelProgress={mockLevelProgress}
+          {...mockCallbacks}
+        />
+      </TestWrapper>
     );
 
     // 默认显示简单关卡

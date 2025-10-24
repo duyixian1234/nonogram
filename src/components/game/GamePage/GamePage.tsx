@@ -1,6 +1,7 @@
 import { useState, useCallback, useEffect } from "react";
 import type { CellState, Level } from "@/types";
 import { useGameState } from "@/hooks";
+import { useGameData } from "@/contexts";
 import { levels } from "@/data/levels";
 import { GameBoard } from "@/components/game/GameBoard";
 import { Timer } from "@/components/game/Timer";
@@ -43,6 +44,30 @@ export function GamePage({
     resume,
     loadLevel,
   } = useGameState(currentLevel);
+
+  const { updateLevelProgress, getLevelProgress } = useGameData();
+
+  // 当游戏完成时自动保存进度
+  useEffect(() => {
+    if (isCompleted) {
+      const currentProgress = getLevelProgress(level.id);
+      const isNewBestTime =
+        !currentProgress?.bestTime || elapsedTime < currentProgress.bestTime;
+
+      updateLevelProgress(level.id, {
+        completed: true,
+        bestTime: isNewBestTime
+          ? elapsedTime
+          : currentProgress?.bestTime ?? elapsedTime,
+      });
+    }
+  }, [
+    isCompleted,
+    level.id,
+    elapsedTime,
+    updateLevelProgress,
+    getLevelProgress,
+  ]);
 
   // 当initialLevel改变时更新关卡
   useEffect(() => {
@@ -115,6 +140,7 @@ export function GamePage({
             grid={grid}
             onCellClick={handleCellClick}
             showCompletedHints={true}
+            isCompleted={isCompleted}
           />
         )}
       </main>
@@ -164,6 +190,20 @@ export function GamePage({
             <p>
               用时: {Math.floor(elapsedTime / 60)}分{elapsedTime % 60}秒
             </p>
+            {(() => {
+              const progress = getLevelProgress(level.id);
+              const isNewRecord =
+                progress?.bestTime === elapsedTime && progress?.completed;
+              return (
+                progress?.bestTime && (
+                  <p className={isNewRecord ? styles.newRecord : ""}>
+                    {isNewRecord ? "🏆 新纪录！" : "最佳时间"}:{" "}
+                    {Math.floor(progress.bestTime / 60)}分
+                    {progress.bestTime % 60}秒
+                  </p>
+                )
+              );
+            })()}
             <div className={styles.modalButtons}>
               <Button onClick={reset}>重玩</Button>
               <Button

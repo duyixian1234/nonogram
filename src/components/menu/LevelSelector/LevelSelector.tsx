@@ -1,6 +1,7 @@
 import { useState, useMemo } from "react";
 import type { Level, LevelProgress } from "@/types";
 import { Button } from "@/components/common/Button";
+import { useGameData } from "@/contexts";
 import styles from "./LevelSelector.module.css";
 
 interface LevelSelectorProps {
@@ -38,6 +39,7 @@ export function LevelSelector({
 }: LevelSelectorProps) {
   const [selectedDifficulty, setSelectedDifficulty] =
     useState<Difficulty>("easy");
+  const { isLevelUnlocked } = useGameData();
 
   // 按难度分组关卡
   const levelsByDifficulty = useMemo(() => {
@@ -71,28 +73,6 @@ export function LevelSelector({
 
     return difficultyStats;
   }, [levels, levelProgress]);
-
-  // 检查关卡是否解锁
-  const isLevelUnlocked = (level: Level): boolean => {
-    // 第一关总是解锁
-    if (level.id === 1) return true;
-
-    // 检查前一关是否完成
-    const prevLevelProgress = levelProgress[level.id - 1];
-    if (prevLevelProgress?.completed) return true;
-
-    // 允许跳关：检查同难度内已完成的关卡数
-    const sameDifficultyLevels = levelsByDifficulty[level.difficulty] || [];
-    const completedInDifficulty = sameDifficultyLevels.filter(
-      (l) => l.id < level.id && levelProgress[l.id]?.completed
-    ).length;
-
-    // 允许跳过最多3关
-    const skippedLevels = sameDifficultyLevels.findIndex(
-      (l) => l.id === level.id
-    );
-    return skippedLevels - completedInDifficulty <= 3;
-  };
 
   // 格式化时间
   const formatTime = (seconds: number | null): string => {
@@ -156,7 +136,7 @@ export function LevelSelector({
         <div className={styles.levelGrid}>
           {currentLevels.map((level) => {
             const progress = levelProgress[level.id];
-            const unlocked = isLevelUnlocked(level);
+            const unlocked = isLevelUnlocked(level.id);
             const completed = progress?.completed || false;
 
             return (
